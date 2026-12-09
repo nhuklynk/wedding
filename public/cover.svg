@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <!-- Ảnh mẫu — thay bằng ảnh cưới thật (vd /public/cover.jpg) trong wedding.config.ts -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d9c8"/>
+      <stop offset=".55" stop-color="#e9c3b0"/>
+      <stop offset="1" stop-color="#c99a86"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".42" r=".5">
+      <stop offset="0" stop-color="#fff6ea" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#fde6d2" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#fde6d2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#sky)"/>
+  <rect width="600" height="800" fill="url(#sun)"/>
+  <g fill="#fff" opacity=".35">
+    <circle cx="90" cy="140" r="26"/><circle cx="510" cy="210" r="18"/><circle cx="460" cy="90" r="34"/>
+    <circle cx="140" cy="330" r="14"/><circle cx="520" cy="420" r="22"/><circle cx="70" cy="520" r="30"/>
+  </g>
+  <!-- hai người -->
+  <g fill="#6b3a3f" opacity=".82">
+    <!-- chú rể -->
+    <circle cx="255" cy="300" r="34"/>
+    <path d="M205 380c0-30 22-46 50-46s52 16 52 46l8 260h-38l-8-170-6 170h-46l-6-170-10 170h-34z"/>
+    <!-- cô dâu -->
+    <circle cx="350" cy="318" r="30"/>
+    <path d="M320 370c6-22 18-30 30-30s26 8 32 30l14 90c40 70 70 140 80 180H262c8-50 30-110 54-180z"/>
+  </g>
+  <!-- khăn voan -->
+  <path d="M328 300c30-24 60-8 62 22 10 80 50 200 90 318h-30c-30-110-70-210-122-300z" fill="#fff" opacity=".45"/>
+  <ellipse cx="300" cy="645" rx="230" ry="16" fill="#6b3a3f" opacity=".18"/>
+</svg>

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fbf7f1;
+  --ink: #3b2f2a;
+  --accent: #8c2f39;
+  --gold: #b8945a;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --font-script: var(--nf-script), cursive;
+  --font-serif: var(--nf-serif), Georgia, serif;
+  --font-sans: var(--nf-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--nf-sans), system-ui, sans-serif;
+  font-weight: 300;
+  /* Giấy mịn */
+  background-image: radial-gradient(rgba(184, 148, 90, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+.section-title {
+  font-family: var(--nf-script), cursive;
+  color: var(--accent);
+  font-size: clamp(2.6rem, 8vw, 3.75rem);
+  line-height: 1.1;
+}
+
+.eyebrow {
+  font-family: var(--nf-sans), sans-serif;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: var(--gold);
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--gold);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: 56px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(184, 148, 90, 0.35);
+  box-shadow: 0 18px 50px -30px rgba(59, 47, 42, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #74232c;
+}
+.btn-ghost {
+  border: 1px solid var(--gold);
+  color: var(--ink);
+}
+.btn-ghost:hover {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* Trạng thái ban đầu của phần tử chờ hiệu ứng cuộn */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(184, 148, 90, 0.5);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem; /* >=16px để iOS không tự zoom */
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(140, 47, 57, 0.12);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
