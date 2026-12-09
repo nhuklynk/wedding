@@ -140,3 +140,15 @@ body.locked {
     transform: none;
   }
 }
+
+/* Cành hoa đung đưa nhẹ */
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.2deg); }
+}
+.sway {
+  animation: sway 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sway { animation: none; }
+}

@@ -17,6 +17,7 @@ import Wishes from "./sections/Wishes";
 import Share from "./sections/Share";
 import Gifts from "./sections/Gifts";
 import Footer from "./sections/Footer";
+import { BotanicalBackdrop, FloralCanvas, FlowerSpray } from "./Florals";
 
 /** Đọc tên khách từ URL: ?to=Anh+Minh (hoặc ?guest=...) */
 function useGuest() {
@@ -46,22 +47,47 @@ export default function Invitation() {
 
   return (
     <>
-      {!introDone && <EnvelopeIntro guest={guest} onStart={onStart} onDone={onDone} />}
+      {!introDone && (
+        <EnvelopeIntro guest={guest} onStart={onStart} onDone={onDone} />
+      )}
       <MusicButton ref={music} />
       {introDone && <FallingPetals />}
+      {/* Một canvas WebGL vẽ mọi cành hoa 3D — bật sau màn phong bì để không tranh tài nguyên */}
+      {introDone && <FloralCanvas />}
       <main ref={main} className="relative overflow-x-hidden">
+        <BotanicalBackdrop />
         <Hero guest={guest} />
-        <Families />
-        <SaveTheDate />
-        <Events />
+        {/* Cành hoa đặt sát mép màn hình, bên cạnh các phần */}
+        <div className="relative">
+          <FlowerSpray corner="tr" />
+          <Families />
+        </div>
+        <div className="relative">
+          <FlowerSpray corner="tl" />
+          <SaveTheDate />
+        </div>
+        <div className="relative">
+          <FlowerSpray corner="br" />
+          <Events />
+        </div>
         <MapSection />
-        <Story />
+        <div className="relative">
+          <FlowerSpray corner="tl" size="w-[min(34vw,220px)]" />
+          <Story />
+        </div>
         <Gallery />
-        <Rsvp guest={guest} />
+        <div className="relative">
+          <FlowerSpray corner="tr" />
+          <Rsvp guest={guest} />
+        </div>
         <Wishes guest={guest} />
         <Gifts />
         <Share />
-        <Footer />
+        <div className="relative">
+          <FlowerSpray corner="bl" />
+          <FlowerSpray corner="br" />
+          <Footer />
+        </div>
       </main>
     </>
   );

@@ -1,5 +1,6 @@
 import { wedding } from "@/wedding.config";
 import { formatDateDots, weekday } from "@/lib/date";
+import { FlowerSpray } from "@/components/Florals";
 
 export default function Hero({ guest }: { guest: string | null }) {
   const { groom, bride, heroBackground: bg } = wedding;
@@ -33,10 +34,10 @@ export default function Hero({ guest }: { guest: string | null }) {
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
         </div>
       )}
-      <Corner className="left-3 top-3" />
+      <FlowerSpray corner="tl" className="z-10" size="w-[min(52vw,340px)]" />
       <Corner className="right-3 top-3 -scale-x-100" />
       <Corner className="bottom-3 left-3 -scale-y-100" />
-      <Corner className="bottom-3 right-3 -scale-100" />
+      <FlowerSpray corner="br" className="z-10" size="w-[min(52vw,340px)]" />
 
       <div data-parallax className="flex flex-col items-center">
         <p className="eyebrow reveal">Save the date</p>
