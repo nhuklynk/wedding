@@ -94,21 +94,38 @@ export const wedding = {
     {
       title: "Tiệc Cưới",
       host: "Hai họ",
-      start: "2027-01-09T11:30",
+      start: "2027-01-09T10:30",
       durationMinutes: 150,
       lunar: "02/12 Bính Ngọ",
-      venue: "", // tên nhà hàng / tư gia (để trống thì ẩn)
+      venue: "Nhà Hàng Tiệc Cưới Điện Phước", // tên nhà hàng / tư gia (để trống thì ẩn)
       address: "Hợp tác xã Điện Phước, Điện Bàn Tây, Đà Nẵng",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=15.8785394,108.2057807",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=15.8785394,108.2057807",
       mapQuery: "15.8785394,108.2057807",
     },
   ] as WeddingEvent[],
 
   story: [
-    { date: "09.2020", title: "Lần đầu gặp gỡ", text: "Một buổi chiều mưa ở thư viện, hai người cùng với tay lấy một cuốn sách." },
-    { date: "02.2021", title: "Hẹn hò", text: "Ly cà phê đầu tiên kéo dài đến tận lúc quán đóng cửa." },
-    { date: "12.2025", title: "Lời cầu hôn", text: "Bên bờ biển Đà Nẵng, anh hỏi — và em nói “Có”." },
-    { date: "01.2027", title: "Về chung một nhà", text: "Và câu chuyện của chúng mình chính thức bắt đầu chương mới." },
+    {
+      date: "09.2020",
+      title: "Lần đầu gặp gỡ",
+      text: "Một buổi chiều mưa ở thư viện, hai người cùng với tay lấy một cuốn sách.",
+    },
+    {
+      date: "02.2021",
+      title: "Hẹn hò",
+      text: "Ly cà phê đầu tiên kéo dài đến tận lúc quán đóng cửa.",
+    },
+    {
+      date: "12.2025",
+      title: "Lời cầu hôn",
+      text: "Bên bờ biển Đà Nẵng, anh hỏi — và em nói “Có”.",
+    },
+    {
+      date: "01.2027",
+      title: "Về chung một nhà",
+      text: "Và câu chuyện của chúng mình chính thức bắt đầu chương mới.",
+    },
   ],
 
   /**

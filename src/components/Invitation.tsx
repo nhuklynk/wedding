@@ -6,6 +6,7 @@ import MusicButton, { type MusicHandle } from "./MusicButton";
 import FallingPetals from "./FallingPetals";
 import { useReveal } from "@/lib/useReveal";
 import Hero from "./sections/Hero";
+import OpeningEnvelope from "./sections/OpeningEnvelope";
 import Families from "./sections/Families";
 import SaveTheDate from "./sections/SaveTheDate";
 import Events from "./sections/Events";
@@ -56,6 +57,7 @@ export default function Invitation() {
       {introDone && <FloralCanvas />}
       <main ref={main} className="relative overflow-x-hidden">
         <BotanicalBackdrop />
+        <OpeningEnvelope active={introDone} />
         <Hero guest={guest} />
         {/* Cành hoa đặt sát mép màn hình, bên cạnh các phần */}
         <div className="relative">
