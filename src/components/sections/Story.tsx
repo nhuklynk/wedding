@@ -23,7 +23,7 @@ export default function Story() {
             />
             <p className="text-xs tracking-[0.3em] text-gold">{s.date}</p>
             <h3 className="mt-1 font-serif text-2xl font-medium text-accent">{s.title}</h3>
-            <p className="mt-2 leading-relaxed text-ink/80">{s.text}</p>
+            {s.text && <p className="mt-2 leading-relaxed text-ink/80">{s.text}</p>}
           </li>
         ))}
       </ol>

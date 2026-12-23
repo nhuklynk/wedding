@@ -35,12 +35,22 @@ function useGuest() {
 export default function Invitation() {
   const guest = useGuest();
   const [introDone, setIntroDone] = useState(false);
+  // Dựng sẵn hoa 3D phía sau màn phong bì trong lúc khách chưa chạm, để mở xong là hiện ngay
+  const [warm, setWarm] = useState(false);
+  const warmTimer = useRef(0);
   const music = useRef<MusicHandle>(null);
   const main = useRef<HTMLElement>(null);
 
   useReveal(main, introDone);
 
-  const onStart = useCallback(() => music.current?.play(), []);
+  const onReady = useCallback(() => {
+    warmTimer.current = window.setTimeout(() => setWarm(true), 300);
+  }, []);
+  const onStart = useCallback(() => {
+    // Chạm quá sớm: để dựng sau, không chen vào lúc phong bì đang mở
+    window.clearTimeout(warmTimer.current);
+    music.current?.play();
+  }, []);
   const onDone = useCallback(() => {
     setIntroDone(true);
     window.scrollTo(0, 0);
@@ -49,15 +59,15 @@ export default function Invitation() {
   return (
     <>
       {!introDone && (
-        <EnvelopeIntro guest={guest} onStart={onStart} onDone={onDone} />
+        <EnvelopeIntro guest={guest} onReady={onReady} onStart={onStart} onDone={onDone} />
       )}
       <MusicButton ref={music} />
       {introDone && <FallingPetals />}
       <main ref={main} className="relative overflow-clip">
-        {/* Một canvas WebGL vẽ mọi cành hoa 3D — bật sau màn phong bì để không tranh tài nguyên */}
-        {introDone && <FloralCanvas />}
+        {/* Một canvas WebGL vẽ mọi cành hoa 3D — chỉ chạy sau màn phong bì để không tranh tài nguyên */}
+        {(warm || introDone) && <FloralCanvas paused={!introDone} />}
         <BotanicalBackdrop />
-        <OpeningEnvelope active={introDone} />
+        <OpeningEnvelope active={warm || introDone} covered={!introDone} />
         <Hero guest={guest} />
         {/* Cành hoa đặt sát mép màn hình, bên cạnh các phần */}
         <div className="relative">

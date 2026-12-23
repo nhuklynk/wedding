@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Ẩn nút "N" của Next.js khi chạy thử trên máy
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
