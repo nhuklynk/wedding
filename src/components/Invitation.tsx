@@ -53,9 +53,9 @@ export default function Invitation() {
       )}
       <MusicButton ref={music} />
       {introDone && <FallingPetals />}
-      {/* Một canvas WebGL vẽ mọi cành hoa 3D — bật sau màn phong bì để không tranh tài nguyên */}
-      {introDone && <FloralCanvas />}
-      <main ref={main} className="relative overflow-x-hidden">
+      <main ref={main} className="relative overflow-clip">
+        {/* Một canvas WebGL vẽ mọi cành hoa 3D — bật sau màn phong bì để không tranh tài nguyên */}
+        {introDone && <FloralCanvas />}
         <BotanicalBackdrop />
         <OpeningEnvelope active={introDone} />
         <Hero guest={guest} />

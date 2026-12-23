@@ -134,7 +134,7 @@ export const wedding = {
    * `focus`: phần ảnh được giữ khi cắt cho vừa màn hình ("center", "top", "50% 30%"...)
    */
   cover: {
-    src: "/cover.svg",
+    src: "/cover.jpg",
     focus: "center 30%",
   },
 
@@ -143,19 +143,25 @@ export const wedding = {
    * `fade`: độ phủ lớp màu giấy lên ảnh để chữ dễ đọc (0 = ảnh rõ nét, 1 = che hết ảnh). Để src "" thì không dùng ảnh.
    */
   heroBackground: {
-    src: "/cover.svg",
+    src: "/hero.jpg",
+    /** Ảnh dọc cho điện thoại */
+    srcMobile: "/hero-mobile.jpg",
     focus: "center 30%",
     fade: 0.55,
   },
 
   /** Ảnh cưới — thay bằng ảnh thật trong /public/gallery */
   gallery: [
-    "/gallery/1.svg",
-    "/gallery/2.svg",
-    "/gallery/3.svg",
-    "/gallery/4.svg",
-    "/gallery/5.svg",
-    "/gallery/6.svg",
+    "/gallery/1.jpg",
+    "/gallery/2.jpg",
+    "/gallery/3.jpg",
+    "/gallery/4.jpg",
+    "/gallery/5.jpg",
+    "/gallery/6.jpg",
+    "/gallery/7.jpg",
+    "/gallery/8.jpg",
+    "/gallery/9.jpg",
+    "/gallery/10.jpg",
   ],
 
   gifts: [

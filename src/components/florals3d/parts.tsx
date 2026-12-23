@@ -5,8 +5,9 @@
  * không dùng ảnh. Dùng cho cành hoa trang trí và bó hoa trên phong bì.
  */
 
-import { useMemo } from "react";
+import { type ReactNode, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { wedding } from "@/wedding.config";
 
 /* ---------------------------------------------------------------- màu */
@@ -216,6 +217,47 @@ export function common() {
 }
 
 /* ---------------------------------------------------------- thành phần */
+
+/**
+ * Gộp mọi mesh tĩnh bên trong thành một mesh cho mỗi vật liệu: một cành hoa còn vài lệnh vẽ
+ * thay vì hơn 100. Muốn chuyển động thì xoay nhóm bên ngoài.
+ */
+export function Merged({ children }: { children: ReactNode }) {
+  const out = useRef<THREE.Group>(null!);
+  const parts = useRef<THREE.Group>(null!);
+  useLayoutEffect(() => {
+    const target = out.current;
+    const source = parts.current;
+    source.updateWorldMatrix(true, true);
+    const toLocal = source.matrixWorld.clone().invert();
+    const byMaterial = new Map<THREE.Material, THREE.BufferGeometry[]>();
+    source.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const geo = o.geometry
+        .clone()
+        .applyMatrix4(toLocal.clone().multiply(o.matrixWorld));
+      byMaterial.set(o.material, [...(byMaterial.get(o.material) ?? []), geo]);
+    });
+    const meshes = [...byMaterial].map(([material, geos]) => {
+      const mesh = new THREE.Mesh(mergeGeometries(geos), material);
+      geos.forEach((g) => g.dispose());
+      return mesh;
+    });
+    target.add(...meshes);
+    return () => {
+      target.remove(...meshes);
+      meshes.forEach((m) => m.geometry.dispose());
+    };
+  }, []);
+  return (
+    <>
+      <group ref={out} />
+      <group ref={parts} visible={false} matrixWorldAutoUpdate={false}>
+        {children}
+      </group>
+    </>
+  );
+}
 
 type Vec3 = [number, number, number];
 type Place = { position: Vec3; rotation?: Vec3; scale?: number };

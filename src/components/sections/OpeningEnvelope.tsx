@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 
 const PhotoEnvelopeScene = dynamic(() => import("../envelope/PhotoEnvelope"), {
   ssr: false,
@@ -12,6 +13,14 @@ const PhotoEnvelopeScene = dynamic(() => import("../envelope/PhotoEnvelope"), {
  * cô dâu chú rể và bó hoa 3D. `active` = chỉ dựng cảnh 3D sau màn phong bì mở thiệp.
  */
 export default function OpeningEnvelope({ active }: { active: boolean }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setPaused(!e.isIntersecting));
+    io.observe(stage.current!);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section
       aria-label="Save the date"
@@ -21,12 +30,13 @@ export default function OpeningEnvelope({ active }: { active: boolean }) {
         Save the date
       </p>
       <div
+        ref={stage}
         className="relative mt-2 w-full max-w-3xl flex-1"
         style={{ minHeight: "min(78svh, 720px)" }}
       >
         {active && (
           <div className="absolute inset-0">
-            <PhotoEnvelopeScene />
+            <PhotoEnvelopeScene paused={paused} />
           </div>
         )}
       </div>

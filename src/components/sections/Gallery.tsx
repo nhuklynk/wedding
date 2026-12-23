@@ -174,6 +174,8 @@ function Carousel({
                   src={src}
                   alt={`Ảnh cưới ${i + 1}`}
                   draggable={false}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </button>

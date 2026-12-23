@@ -3,7 +3,7 @@ import { formatDateDots } from "@/lib/date";
 
 export default function Footer() {
   return (
-    <footer className="px-6 pb-28 pt-16 text-center">
+    <footer className="px-6 pb-40 pt-16 sm:pb-28 text-center">
       <div className="ornament reveal text-lg">♥</div>
       <p className="reveal mt-6 font-script text-6xl text-accent">Thank you!</p>
       <p className="reveal mx-auto mt-4 max-w-md font-serif text-lg italic text-ink/75">

@@ -55,7 +55,7 @@ const place: Record<Corner, string> = {
 export function FlowerSpray({
   corner = "tl",
   className = "",
-  size = "w-[min(46vw,300px)]",
+  size = "w-[34vw] sm:w-[min(46vw,300px)]",
 }: {
   corner?: Corner;
   className?: string;
@@ -255,7 +255,7 @@ export function BotanicalBackdrop() {
   return (
     <svg
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 h-full w-full text-gold opacity-[0.08]"
+      className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh w-full text-gold opacity-[0.08]"
       preserveAspectRatio="xMidYMid slice"
       viewBox="0 0 1200 800"
     >

@@ -8,13 +8,15 @@ export default function Hero({ guest }: { guest: string | null }) {
     <section className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 text-center">
       {bg.src && (
         <div className="absolute inset-0 -z-10" aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element -- ảnh do người dùng tự thay */}
-          <img
-            src={bg.src}
-            alt=""
-            className="h-full w-full scale-105 object-cover"
-            style={{ objectPosition: bg.focus }}
-          />
+          <picture>
+            <source media="(orientation: portrait)" srcSet={bg.srcMobile} />
+            <img
+              src={bg.src}
+              alt=""
+              className="h-full w-full scale-105 object-cover"
+              style={{ objectPosition: bg.focus }}
+            />
+          </picture>
           {/* Lớp màu giấy: đậm ở giữa (sau chữ), nhạt dần ra mép để thấy ảnh */}
           <div
             className="absolute inset-0"

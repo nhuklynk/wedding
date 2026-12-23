@@ -14,8 +14,10 @@ export default function FallingPetals({ count = 18 }: { count?: number }) {
     let h = 0;
     const dpr = Math.min(window.devicePixelRatio, 2);
     const resize = () => {
-      w = window.innerWidth;
-      h = window.innerHeight;
+      // Canvas cao 100lvh nên thanh địa chỉ ẩn/hiện khi cuộn không làm vẽ lại từ đầu
+      if (w === canvas.clientWidth && h === canvas.clientHeight) return;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -68,5 +70,5 @@ export default function FallingPetals({ count = 18 }: { count?: number }) {
     };
   }, [count]);
 
-  return <canvas ref={ref} className="pointer-events-none fixed inset-0 z-30" aria-hidden />;
+  return <canvas ref={ref} className="pointer-events-none fixed inset-x-0 top-0 z-30 h-lvh w-full" aria-hidden />;
 }

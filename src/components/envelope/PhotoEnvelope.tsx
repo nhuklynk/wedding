@@ -6,7 +6,7 @@
  */
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { memo, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { wedding } from "@/wedding.config";
 import {
@@ -15,6 +15,7 @@ import {
   Bud,
   Leaf,
   LeafSprig,
+  Merged,
   Stem,
 } from "../florals3d/parts";
 
@@ -45,9 +46,12 @@ function seeded(seed: number) {
   };
 }
 
-export default function PhotoEnvelopeScene() {
+/** `paused`: ngừng vẽ khi phong bì đã cuộn khỏi màn hình */
+export default function PhotoEnvelopeScene({ paused }: { paused: boolean }) {
   return (
     <Canvas
+      frameloop={paused ? "never" : "always"}
+      resize={{ scroll: false }}
       dpr={[1, 2]}
       camera={{ fov: 32, position: [0, 0, 10], near: 0.1, far: 60 }}
       gl={{ antialias: true, alpha: true }}
@@ -392,160 +396,162 @@ function Bouquet() {
   return (
     <group ref={g} position={root}>
       <group position={[-root[0], -root[1], -root[2]]}>
-        {/* cọng chụm về đáy túi */}
-        <Stem
-          radius={0.02}
-          points={[
-            [-0.55, -0.7, 0.1],
-            [-0.9, 0.3, 0.12],
-            [-1.2, 1.45, 0.1],
-          ]}
-        />
-        <Stem
-          radius={0.018}
-          points={[
-            [-0.55, -0.7, 0.1],
-            [-0.6, 0.2, 0.15],
-            [-0.72, 0.78, 0.18],
-          ]}
-        />
+        <Merged>
+          {/* cọng chụm về đáy túi */}
+          <Stem
+            radius={0.02}
+            points={[
+              [-0.55, -0.7, 0.1],
+              [-0.9, 0.3, 0.12],
+              [-1.2, 1.45, 0.1],
+            ]}
+          />
+          <Stem
+            radius={0.018}
+            points={[
+              [-0.55, -0.7, 0.1],
+              [-0.6, 0.2, 0.15],
+              [-0.72, 0.78, 0.18],
+            ]}
+          />
 
-        {/* cành quả mọng vươn cao */}
-        <BerrySprig
-          points={[
-            [-1.0, 0.9, 0.05],
-            [-1.1, 1.8, 0.02],
-            [-1.2, 2.45, 0],
-            [-1.24, 2.88, 0],
-          ]}
-          count={10}
-        />
-        <BerrySprig
-          points={[
-            [-0.85, 1.0, 0.04],
-            [-0.86, 1.8, 0.02],
-            [-0.9, 2.3, 0],
-            [-0.93, 2.62, 0],
-          ]}
-          count={8}
-        />
-        <BerrySprig
-          points={[
-            [-1.05, 1.2, 0.05],
-            [-1.3, 1.9, 0.02],
-            [-1.42, 2.25, 0],
-          ]}
-          count={6}
-        />
+          {/* cành quả mọng vươn cao */}
+          <BerrySprig
+            points={[
+              [-1.0, 0.9, 0.05],
+              [-1.1, 1.8, 0.02],
+              [-1.2, 2.45, 0],
+              [-1.24, 2.88, 0],
+            ]}
+            count={10}
+          />
+          <BerrySprig
+            points={[
+              [-0.85, 1.0, 0.04],
+              [-0.86, 1.8, 0.02],
+              [-0.9, 2.3, 0],
+              [-0.93, 2.62, 0],
+            ]}
+            count={8}
+          />
+          <BerrySprig
+            points={[
+              [-1.05, 1.2, 0.05],
+              [-1.3, 1.9, 0.02],
+              [-1.42, 2.25, 0],
+            ]}
+            count={6}
+          />
 
-        {/* cành lá xám xanh xoè trái */}
-        <LeafSprig
-          points={[
-            [-1.0, 1.0, 0.05],
-            [-1.3, 1.6, 0.04],
-            [-1.55, 2.05, 0.02],
-          ]}
-          count={8}
-        />
-        <LeafSprig
-          points={[
-            [-1.05, 0.95, 0.08],
-            [-1.4, 1.35, 0.06],
-            [-1.72, 1.65, 0.04],
-          ]}
-          count={7}
-        />
-        <LeafSprig
-          points={[
-            [-0.6, 1.0, 0.05],
-            [-0.5, 1.55, 0.04],
-            [-0.42, 1.95, 0.02],
-          ]}
-          count={6}
-        />
+          {/* cành lá xám xanh xoè trái */}
+          <LeafSprig
+            points={[
+              [-1.0, 1.0, 0.05],
+              [-1.3, 1.6, 0.04],
+              [-1.55, 2.05, 0.02],
+            ]}
+            count={8}
+          />
+          <LeafSprig
+            points={[
+              [-1.05, 0.95, 0.08],
+              [-1.4, 1.35, 0.06],
+              [-1.72, 1.65, 0.04],
+            ]}
+            count={7}
+          />
+          <LeafSprig
+            points={[
+              [-0.6, 1.0, 0.05],
+              [-0.5, 1.55, 0.04],
+              [-0.42, 1.95, 0.02],
+            ]}
+            count={6}
+          />
 
-        {/* lá xanh đệm dưới hoa */}
-        <Leaf
-          position={[-1.45, 1.15, 0.05]}
-          rotation={[0.3, 0.2, 1.9]}
-          scale={0.7}
-        />
-        <Leaf
-          position={[-0.4, 0.95, 0.06]}
-          rotation={[0.3, -0.3, -1.2]}
-          scale={0.6}
-        />
-        <Leaf
-          position={[-1.25, 0.55, 0.1]}
-          rotation={[0.4, 0.2, 2.5]}
-          scale={0.6}
-        />
-        <Leaf
-          position={[-0.35, 0.4, 0.12]}
-          rotation={[0.4, -0.2, -2.2]}
-          scale={0.55}
-        />
+          {/* lá xanh đệm dưới hoa */}
+          <Leaf
+            position={[-1.45, 1.15, 0.05]}
+            rotation={[0.3, 0.2, 1.9]}
+            scale={0.7}
+          />
+          <Leaf
+            position={[-0.4, 0.95, 0.06]}
+            rotation={[0.3, -0.3, -1.2]}
+            scale={0.6}
+          />
+          <Leaf
+            position={[-1.25, 0.55, 0.1]}
+            rotation={[0.4, 0.2, 2.5]}
+            scale={0.6}
+          />
+          <Leaf
+            position={[-0.35, 0.4, 0.12]}
+            rotation={[0.4, -0.2, -2.2]}
+            scale={0.55}
+          />
 
-        {/* hoa */}
-        <Bloom
-          palette="deep"
-          peony
-          position={[-1.22, 1.5, 0.22]}
-          rotation={[0.1, 0.2, 0.3]}
-          scale={0.78}
-        />
-        <Bloom
-          palette="cream"
-          peony
-          position={[-0.66, 1.38, 0.18]}
-          rotation={[0.15, -0.25, -0.2]}
-          scale={0.52}
-        />
-        <Bloom
-          palette="deep"
-          peony
-          position={[-0.74, 0.76, 0.34]}
-          rotation={[-0.1, -0.1, 0.6]}
-          scale={0.74}
-        />
-        <Bloom
-          palette="white"
-          position={[-1.22, 0.88, 0.3]}
-          rotation={[0.2, 0.3, 0.1]}
-          scale={0.34}
-        />
-        <Bloom
-          palette="white"
-          position={[-0.38, 0.3, 0.36]}
-          rotation={[0.1, -0.3, 0.4]}
-          scale={0.28}
-        />
-        <Bloom
-          palette="cream"
-          position={[-1.45, 0.62, 0.24]}
-          rotation={[0.3, 0.4, -0.3]}
-          scale={0.26}
-        />
+          {/* hoa */}
+          <Bloom
+            palette="deep"
+            peony
+            position={[-1.22, 1.5, 0.22]}
+            rotation={[0.1, 0.2, 0.3]}
+            scale={0.78}
+          />
+          <Bloom
+            palette="cream"
+            peony
+            position={[-0.66, 1.38, 0.18]}
+            rotation={[0.15, -0.25, -0.2]}
+            scale={0.52}
+          />
+          <Bloom
+            palette="deep"
+            peony
+            position={[-0.74, 0.76, 0.34]}
+            rotation={[-0.1, -0.1, 0.6]}
+            scale={0.74}
+          />
+          <Bloom
+            palette="white"
+            position={[-1.22, 0.88, 0.3]}
+            rotation={[0.2, 0.3, 0.1]}
+            scale={0.34}
+          />
+          <Bloom
+            palette="white"
+            position={[-0.38, 0.3, 0.36]}
+            rotation={[0.1, -0.3, 0.4]}
+            scale={0.28}
+          />
+          <Bloom
+            palette="cream"
+            position={[-1.45, 0.62, 0.24]}
+            rotation={[0.3, 0.4, -0.3]}
+            scale={0.26}
+          />
 
-        {/* nụ kem */}
-        <Bud
-          palette="cream"
-          position={[-0.5, 1.85, 0.08]}
-          rotation={[0.1, 0, -0.3]}
-          scale={0.55}
-        />
-        <Bud
-          palette="cream"
-          position={[-1.55, 1.95, 0.05]}
-          rotation={[0.1, 0, 0.5]}
-          scale={0.5}
-        />
-        <Bud
-          palette="deep"
-          position={[-0.25, 0.75, 0.25]}
-          rotation={[0.2, 0, -0.9]}
-          scale={0.45}
-        />
+          {/* nụ kem */}
+          <Bud
+            palette="cream"
+            position={[-0.5, 1.85, 0.08]}
+            rotation={[0.1, 0, -0.3]}
+            scale={0.55}
+          />
+          <Bud
+            palette="cream"
+            position={[-1.55, 1.95, 0.05]}
+            rotation={[0.1, 0, 0.5]}
+            scale={0.5}
+          />
+          <Bud
+            palette="deep"
+            position={[-0.25, 0.75, 0.25]}
+            rotation={[0.2, 0, -0.9]}
+            scale={0.45}
+          />
+        </Merged>
       </group>
     </group>
   );
@@ -553,7 +559,8 @@ function Bouquet() {
 
 /* ---------------------------- Envelope ---------------------------- */
 
-function Envelope() {
+// memo: đổi `paused` không dựng lại cả bó hoa (gây khựng khi cuộn)
+const Envelope = memo(function Envelope() {
   const root = useRef<THREE.Group>(null!);
   const photo = useRef<THREE.Group>(null!);
   const seal = useRef<THREE.Group>(null!);
@@ -698,4 +705,4 @@ function Envelope() {
       <WaxSeal sealRef={seal} />
     </group>
   );
-}
+});

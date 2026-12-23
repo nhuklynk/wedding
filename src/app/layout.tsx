@@ -58,7 +58,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         } as React.CSSProperties
       }
     >
-      <body>{children}</body>
+      {/* Tiện ích trình duyệt hay chèn thuộc tính vào body → bỏ cảnh báo lệch HTML */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
