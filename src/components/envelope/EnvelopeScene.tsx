@@ -26,18 +26,22 @@ function seeded(seed: number) {
 
 type Props = {
   open: boolean;
+  onReady?: () => void;
   onOpened: () => void;
   /** Hạ phong bì xuống nửa dưới để chừa chỗ cho ảnh cô dâu chú rể */
   lowered?: boolean;
 };
 
-export default function EnvelopeScene({ open, onOpened, lowered = false }: Props) {
+export default function EnvelopeScene({ open, onReady, onOpened, lowered = false }: Props) {
   return (
     <Canvas
       dpr={[1, 2]}
       camera={{ fov: 35, position: [0, 0, 9], near: 0.1, far: 50 }}
       gl={{ antialias: true, alpha: true }}
       flat
+      onCreated={onReady}
+      // Mờ dần ở đáy để phong bì chìm xuống không bị mép canvas cắt ngang
+      style={{ maskImage: "linear-gradient(to bottom, #000 88%, transparent)" }}
     >
       <ambientLight intensity={1.5} />
       <directionalLight position={[-3, 4, 6]} intensity={1.3} />
@@ -286,26 +290,29 @@ function Envelope({ open, onOpened, lowered }: Props) {
   useEffect(() => {
     if (!open || opening.current) return;
     opening.current = true;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const k = reduce ? 0.3 : 1;
+    // Máy bật "giảm chuyển động": chỉ mờ dần sang thiệp, không tua nhanh cảnh mở (trông rất giật)
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onOpened();
+      return;
+    }
 
     const tl = gsap.timeline({ onComplete: onOpened, defaults: { ease: "power2.inOut" } });
-    tl.to(root.current.position, { y: 0, duration: 0.4 * k }, 0)
-      .to(root.current.rotation, { x: 0, y: 0, duration: 0.4 * k }, 0)
+    tl.to(root.current.position, { y: 0, duration: 0.4 }, 0)
+      .to(root.current.rotation, { x: 0, y: 0, duration: 0.4 }, 0)
       // Vỡ dấu sáp
-      .to(seal.current.scale, { x: 1.25, y: 1.25, z: 1.25, duration: 0.18 * k, ease: "power1.out" }, 0.1)
-      .to(seal.current.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.3 * k, ease: "back.in(2)" }, ">")
+      .to(seal.current.scale, { x: 1.25, y: 1.25, z: 1.25, duration: 0.18, ease: "power1.out" }, 0.1)
+      .to(seal.current.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.3, ease: "back.in(2)" }, ">")
       // Mở nắp: lật lên phía trước rồi ra sau thân phong bì
-      .to(flap.current.rotation, { x: -Math.PI, duration: 1.0 * k }, 0.45 * k)
-      .to(flap.current.position, { z: -0.012, duration: 0.01 }, 0.95 * k)
+      .to(flap.current.rotation, { x: -Math.PI, duration: 1.0 }, 0.45)
+      .to(flap.current.position, { z: -0.012, duration: 0.01 }, 0.95)
       // Thiệp trượt lên
-      .to(card.current.position, { y: H * 0.78, duration: 1.0 * k, ease: "power2.out" }, 1.35 * k)
+      .to(card.current.position, { y: H * 0.78, duration: 1.0, ease: "power2.out" }, 1.35)
       // Phong bì chìm xuống, thiệp tiến ra trước
-      .to(body.current.position, { y: -4.5, duration: 1.1 * k, ease: "power2.in" }, 2.35 * k)
-      .to(flap.current.position, { y: H / 2 - 4.5, duration: 1.1 * k, ease: "power2.in" }, 2.35 * k)
-      .to(card.current.position, { y: 0, z: 1.2, duration: 1.1 * k }, 2.45 * k)
-      .to(card.current.rotation, { z: 0, duration: 1.1 * k }, 2.45 * k)
-      .to({}, { duration: 0.6 * k });
+      .to(body.current.position, { y: -5.8, duration: 1.1, ease: "power2.in" }, 2.35)
+      .to(flap.current.position, { y: H / 2 - 5.8, duration: 1.1, ease: "power2.in" }, 2.35)
+      .to(card.current.position, { y: 0, z: 1.2, duration: 1.1 }, 2.45)
+      .to(card.current.rotation, { z: 0, duration: 1.1 }, 2.45)
+      .to({}, { duration: 0.6 });
 
     return () => {
       tl.kill();

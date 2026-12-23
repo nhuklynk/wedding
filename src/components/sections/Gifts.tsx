@@ -3,19 +3,6 @@
 import { useState } from "react";
 import { wedding, type GiftAccount } from "@/wedding.config";
 
-/** Bỏ dấu tiếng Việt cho nội dung chuyển khoản */
-function noAccent(s: string) {
-  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
-}
-
-function qrUrl(a: GiftAccount) {
-  const p = new URLSearchParams({
-    accountName: a.accountName,
-    addInfo: noAccent(`Mung cuoi ${wedding.groom.name} ${wedding.bride.name}`),
-  });
-  return `https://img.vietqr.io/image/${a.bankId}-${a.accountNo}-compact2.png?${p.toString()}`;
-}
-
 export default function Gifts() {
   const [open, setOpen] = useState(false);
 
@@ -32,7 +19,7 @@ export default function Gifts() {
       </button>
 
       <div
-        className={`mx-auto grid max-w-3xl gap-6 overflow-hidden transition-all duration-700 sm:grid-cols-2 ${
+        className={`mx-auto grid max-w-sm gap-6 overflow-hidden transition-all duration-700 ${
           open ? "mt-10 max-h-[2000px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -58,9 +45,9 @@ function GiftCard({ account: a }: { account: GiftAccount }) {
   return (
     <div className="card rounded-2xl p-6">
       <p className="font-serif text-2xl text-accent">{a.label}</p>
-      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh QR tạo động từ VietQR */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh do người dùng tự thay */}
       <img
-        src={qrUrl(a)}
+        src={a.qr}
         alt={`Mã QR ${a.bankName}`}
         loading="lazy"
         className="mx-auto mt-4 aspect-square w-52 rounded-lg bg-white object-contain p-2"

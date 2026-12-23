@@ -5,9 +5,9 @@
  * gắn vào ô div trên trang — nhẹ hơn nhiều so với mỗi cành một canvas.
  */
 
-import { type RefObject, useMemo, useRef } from "react";
+import { type RefObject, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerspectiveCamera, View } from "@react-three/drei";
 import { Bloom, Bud, Leaf, Merged, Stem } from "./parts";
 
@@ -33,7 +33,7 @@ function Spray({
     <group scale={[flipX ? -1 : 1, flipY ? -1 : 1, 1]}>
       <group ref={g} position={[-1.7, 1.7, 0]}>
         <group position={[1.7, -1.7, 0]}>
-          <Merged>
+          <Merged cacheKey="spray">
             <Stem
               radius={0.028}
               points={[
@@ -112,6 +112,15 @@ function Spray({
   );
 }
 
+/** Biên dịch shader trước, không chặn trang — để lần đầu cuộn tới hoa không bị khựng */
+function Precompile() {
+  const { gl, scene, camera } = useThree();
+  useEffect(() => {
+    void gl.compileAsync(scene, camera);
+  }, [gl, scene, camera]);
+  return null;
+}
+
 export type Corner = "tl" | "tr" | "bl" | "br";
 
 /** Ô hiển thị một cành hoa 3D; đặt ở đâu trên trang thì hoa hiện ở đó. */
@@ -145,6 +154,7 @@ export default function FlowerView({
         flipY={corner === "bl" || corner === "br"}
         seed={seed}
       />
+      <Precompile />
     </View>
   );
 }
@@ -165,7 +175,7 @@ function FollowScroll({ target }: { target: RefObject<HTMLDivElement | null> }) 
 }
 
 /** Canvas WebGL duy nhất vẽ mọi cành hoa — đặt một lần, trong phần tử `relative overflow-clip` ở đầu trang. */
-export function FloralCanvas() {
+export function FloralCanvas({ paused }: { paused: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   return (
     <div
@@ -174,6 +184,7 @@ export function FloralCanvas() {
       className="pointer-events-none absolute inset-x-0 top-0 z-20 h-lvh"
     >
       <Canvas
+        frameloop={paused ? "never" : "always"}
         eventSource={typeof document !== "undefined" ? document.body : undefined}
         dpr={[1, 1.5]}
         resize={{ scroll: false }}

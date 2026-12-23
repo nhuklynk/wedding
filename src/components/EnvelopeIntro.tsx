@@ -20,6 +20,8 @@ function hasWebGL() {
 
 type Props = {
   guest: string | null;
+  /** Phong bì đã hiện và khách chưa chạm */
+  onReady: () => void;
   /** Gọi ngay khi khách chạm (dùng để bật nhạc — trình duyệt yêu cầu thao tác người dùng) */
   onStart: () => void;
   onDone: () => void;
@@ -27,7 +29,7 @@ type Props = {
 
 const cover = wedding.cover;
 
-export default function EnvelopeIntro({ guest, onStart, onDone }: Props) {
+export default function EnvelopeIntro({ guest, onReady, onStart, onDone }: Props) {
   const [open, setOpen] = useState(false);
   const [fading, setFading] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
@@ -80,11 +82,11 @@ export default function EnvelopeIntro({ guest, onStart, onDone }: Props) {
       <div className="relative flex-1">
         {cover.src && (
           <div
-            className={`pointer-events-none absolute left-1/2 top-[3%] h-[50%] -translate-x-1/2 transition-all duration-1000 ${
+            className={`pointer-events-none absolute left-1/2 top-[3%] aspect-[3/4] h-[50%] -translate-x-1/2 transition-all duration-1000 ${
               open ? "-translate-y-6 scale-95 opacity-0" : "opacity-100"
             }`}
           >
-            <div className="relative h-full aspect-[3/4] overflow-hidden rounded-t-full border-[5px] border-white shadow-[0_20px_50px_-20px_rgba(59,47,42,0.55)]">
+            <div className="relative h-full w-full overflow-hidden rounded-t-full border-[5px] border-white shadow-[0_20px_50px_-20px_rgba(59,47,42,0.55)]">
               {/* eslint-disable-next-line @next/next/no-img-element -- ảnh do người dùng tự thay */}
               <img
                 src={cover.src}
@@ -97,7 +99,7 @@ export default function EnvelopeIntro({ guest, onStart, onDone }: Props) {
           </div>
         )}
         {webgl ? (
-          <EnvelopeScene open={open} onOpened={finish} lowered={!!cover.src} />
+          <EnvelopeScene open={open} onReady={open ? undefined : onReady} onOpened={finish} lowered={!!cover.src} />
         ) : webgl === false ? (
           <div className="flex h-full items-center justify-center">
             <div className="relative h-44 w-64 rounded-sm bg-[#f3e7d6] shadow-xl">

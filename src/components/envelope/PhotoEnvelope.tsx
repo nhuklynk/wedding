@@ -66,8 +66,24 @@ export default function PhotoEnvelopeScene({ paused }: { paused: boolean }) {
       <directionalLight position={[4, -1, 3]} intensity={0.5} color="#ffe0d0" />
       <FitCamera />
       <Envelope />
+      <Precompile />
     </Canvas>
   );
+}
+
+/** Biên dịch shader không chặn trang rồi vẽ sẵn một khung hình (cảnh được dựng lúc còn bị màn phong bì che) */
+function Precompile() {
+  const { gl, scene, camera } = useThree();
+  useEffect(() => {
+    let alive = true;
+    void gl.compileAsync(scene, camera).then(() => {
+      if (alive) gl.render(scene, camera);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [gl, scene, camera]);
+  return null;
 }
 
 /** Lùi camera sao cho cả phong bì + bó hoa vừa màn hình (kể cả điện thoại dọc). */

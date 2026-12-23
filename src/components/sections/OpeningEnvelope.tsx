@@ -10,9 +10,15 @@ const PhotoEnvelopeScene = dynamic(() => import("../envelope/PhotoEnvelope"), {
 
 /**
  * Màn đầu tiên khách thấy sau khi mở thiệp: "SAVE THE DATE", phong bì đỏ rượu với ảnh
- * cô dâu chú rể và bó hoa 3D. `active` = chỉ dựng cảnh 3D sau màn phong bì mở thiệp.
+ * cô dâu chú rể và bó hoa 3D. `active` = dựng cảnh 3D; `covered` = còn bị màn phong bì che nên chưa chạy.
  */
-export default function OpeningEnvelope({ active }: { active: boolean }) {
+export default function OpeningEnvelope({
+  active,
+  covered,
+}: {
+  active: boolean;
+  covered: boolean;
+}) {
   const stage = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -36,7 +42,7 @@ export default function OpeningEnvelope({ active }: { active: boolean }) {
       >
         {active && (
           <div className="absolute inset-0">
-            <PhotoEnvelopeScene paused={paused} />
+            <PhotoEnvelopeScene paused={paused || covered} />
           </div>
         )}
       </div>

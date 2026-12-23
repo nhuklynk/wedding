@@ -5,7 +5,7 @@
  * không dùng ảnh. Dùng cho cành hoa trang trí và bó hoa trên phong bì.
  */
 
-import { type ReactNode, useLayoutEffect, useMemo, useRef } from "react";
+import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { wedding } from "@/wedding.config";
@@ -218,15 +218,33 @@ export function common() {
 
 /* ---------------------------------------------------------- thành phần */
 
+const mergedCache = new Map<
+  string,
+  THREE.Mesh<THREE.BufferGeometry, THREE.Material>[]
+>();
+
 /**
  * Gộp mọi mesh tĩnh bên trong thành một mesh cho mỗi vật liệu: một cành hoa còn vài lệnh vẽ
  * thay vì hơn 100. Muốn chuyển động thì xoay nhóm bên ngoài.
  */
-export function Merged({ children }: { children: ReactNode }) {
+export function Merged({
+  children,
+  cacheKey,
+}: {
+  children: ReactNode;
+  /** Các cụm giống hệt nhau trong cùng một canvas: chỉ dựng hình một lần rồi dùng chung */
+  cacheKey?: string;
+}) {
+  const [cached] = useState(() => cacheKey && mergedCache.get(cacheKey));
   const out = useRef<THREE.Group>(null!);
   const parts = useRef<THREE.Group>(null!);
   useLayoutEffect(() => {
     const target = out.current;
+    if (cached) {
+      const meshes = cached.map((m) => new THREE.Mesh(m.geometry, m.material));
+      target.add(...meshes);
+      return () => void target.remove(...meshes);
+    }
     const source = parts.current;
     source.updateWorldMatrix(true, true);
     const toLocal = source.matrixWorld.clone().invert();
@@ -244,16 +262,17 @@ export function Merged({ children }: { children: ReactNode }) {
       return mesh;
     });
     target.add(...meshes);
+    if (cacheKey) mergedCache.set(cacheKey, meshes);
     return () => {
       target.remove(...meshes);
-      meshes.forEach((m) => m.geometry.dispose());
+      if (!cacheKey) meshes.forEach((m) => m.geometry.dispose());
     };
-  }, []);
+  }, [cached, cacheKey]);
   return (
     <>
       <group ref={out} />
       <group ref={parts} visible={false} matrixWorldAutoUpdate={false}>
-        {children}
+        {!cached && children}
       </group>
     </>
   );

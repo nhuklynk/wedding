@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 
 /** Hoa 3D (three.js) — chỉ tải trên trình duyệt */
@@ -62,12 +62,28 @@ export function FlowerSpray({
   size?: string;
 }) {
   const webgl = useWebGL();
+  const box = useRef<HTMLDivElement>(null);
+  // Chỉ dựng hoa khi còn cách một màn hình → không dồn mọi cành vào một lúc
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(box.current!);
+    return () => io.disconnect();
+  }, []);
   return (
     <div
+      ref={box}
       aria-hidden
       className={`pointer-events-none absolute z-0 aspect-square ${place[corner]} ${size} ${className}`}
     >
-      {webgl ? (
+      {!near ? null : webgl ? (
         <FlowerView3D corner={corner} className="h-full w-full" />
       ) : webgl === false ? (
         <div className={flip[corner]}>

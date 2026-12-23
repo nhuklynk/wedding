@@ -45,8 +45,8 @@ export type WeddingEvent = {
 
 export type GiftAccount = {
   label: string;
-  /** Mã ngân hàng VietQR: VCB, TCB, MB, ACB, BIDV, ICB (VietinBank), VPB, TPB... */
-  bankId: string;
+  /** Ảnh mã QR trong /public (cắt sát mã, chừa viền trắng) */
+  qr: string;
   bankName: string;
   accountNo: string;
   accountName: string;
@@ -97,8 +97,8 @@ export const wedding = {
       start: "2027-01-09T10:30",
       durationMinutes: 150,
       lunar: "02/12 Bính Ngọ",
-      venue: "Nhà Hàng Tiệc Cưới Điện Phước", // tên nhà hàng / tư gia (để trống thì ẩn)
-      address: "Hợp tác xã Điện Phước, Điện Bàn Tây, Đà Nẵng",
+      venue: "Trung Tâm Hội Nghị Điện Phước", // tên nhà hàng / tư gia (để trống thì ẩn)
+      address: "Số 06, đường số 03, HTX Điện Phước 2, thôn Nhị Dinh, xã Điện Bàn Tây, TP Đà Nẵng",
       mapUrl:
         "https://www.google.com/maps/search/?api=1&query=15.8785394,108.2057807",
       mapQuery: "15.8785394,108.2057807",
@@ -107,24 +107,24 @@ export const wedding = {
 
   story: [
     {
-      date: "09.2020",
-      title: "Lần đầu gặp gỡ",
-      text: "Một buổi chiều mưa ở thư viện, hai người cùng với tay lấy một cuốn sách.",
+      date: "11.2025",
+      title: "Lần đầu gặp nhau",
+      text: "Giữa bao người xa lạ, mình gặp nhau. Khi ấy chẳng ai biết, đó là khởi đầu của cả một hành trình.",
     },
     {
-      date: "02.2021",
-      title: "Hẹn hò",
-      text: "Ly cà phê đầu tiên kéo dài đến tận lúc quán đóng cửa.",
+      date: "03.2026",
+      title: "Những tin nhắn đầu tiên",
+      text: "Từ vài câu hỏi thăm ngập ngừng, những tin nhắn cứ thế dài thêm, rồi trở thành điều được mong chờ mỗi ngày.",
     },
     {
-      date: "12.2025",
-      title: "Lời cầu hôn",
-      text: "Bên bờ biển Đà Nẵng, anh hỏi — và em nói “Có”.",
+      date: "05.2026",
+      title: "Lần đầu đi chơi",
+      text: "Buổi hẹn đầu tiên, có chút ngại ngùng, có thật nhiều tiếng cười, và một người chẳng muốn nói lời tạm biệt.",
     },
     {
-      date: "01.2027",
-      title: "Về chung một nhà",
-      text: "Và câu chuyện của chúng mình chính thức bắt đầu chương mới.",
+      date: "06.2026",
+      title: "Lời tỏ tình",
+      text: "Bao điều giấu trong lòng cuối cùng cũng được nói thành lời. Từ hôm ấy, “anh” và “em” trở thành “chúng mình”.",
     },
   ],
 
@@ -166,18 +166,11 @@ export const wedding = {
 
   gifts: [
     {
-      label: "Mừng cưới chú rể",
-      bankId: "VCB",
+      label: "Mừng cưới cô dâu & chú rể",
+      qr: "/qr.png",
       bankName: "Vietcombank",
-      accountNo: "0123456789",
-      accountName: "QUANG BANG",
-    },
-    {
-      label: "Mừng cưới cô dâu",
-      bankId: "TCB",
-      bankName: "Techcombank",
-      accountNo: "9876543210",
-      accountName: "TUONG VI",
+      accountNo: "1027221469",
+      accountName: "NGUYEN THI TUONG VI",
     },
   ] satisfies GiftAccount[],
 

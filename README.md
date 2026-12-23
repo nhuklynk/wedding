@@ -1,6 +1,6 @@
 # Thiệp cưới online 3D
 
-Thiệp cưới dạng web: phong bì 3D (dấu sáp, nắp mở, thiệp trượt ra), lịch & đếm ngược, thông tin lễ cưới, chuyện tình yêu, album ảnh, xác nhận tham dự (RSVP), hộp mừng cưới VietQR, nhạc nền, cá nhân hoá tên khách.
+Thiệp cưới dạng web: phong bì 3D (dấu sáp, nắp mở, thiệp trượt ra), lịch & đếm ngược, thông tin lễ cưới, chuyện tình yêu, album ảnh, xác nhận tham dự (RSVP), hộp mừng cưới (mã QR), nhạc nền, cá nhân hoá tên khách.
 
 **Công nghệ:** Next.js 16 · React Three Fiber (three.js) · GSAP · Tailwind CSS 4
 
@@ -23,7 +23,7 @@ Mọi nội dung nằm trong **`src/wedding.config.ts`**: tên cô dâu chú r�
 |---|---|
 | Ảnh cưới | Chép ảnh vào `public/gallery/` (vd `1.jpg`), sửa mảng `gallery` |
 | Nhạc nền | Chép file vào `public/music.mp3` — nút nhạc tự hiện khi có file |
-| Mã QR mừng cưới | Sửa `gifts` (mã ngân hàng `bankId` theo VietQR: VCB, TCB, MB, ACB, BIDV, ICB, VPB, TPB…) |
+| Mã QR mừng cưới | Thay ảnh `public/qr.png` và sửa số tài khoản, tên trong `gifts` |
 | Màu sắc | Sửa `theme` |
 | Link Google Maps | Mở Google Maps → Chia sẻ → Sao chép đường liên kết → dán vào `mapUrl` |
 
